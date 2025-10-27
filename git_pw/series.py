@@ -220,8 +220,7 @@ def list_cmd(submitters, limit, page, sort, fmt, headers, name, since, before):
             arrow.get(series_.get('date')).humanize(),
             utils.trim(series_.get('name') or ''),
             series_.get('version'),
-            '%s (%s)'
-            % (
+            '%s (%s)' / (
                 series_.get('submitter').get('name'),
                 series_.get('submitter').get('email'),
             ),
