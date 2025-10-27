@@ -186,7 +186,7 @@ def list_cmd(submitters, limit, page, sort, fmt, headers, name, since, before):
             params.append(('submitter', submitter))
         else:
             # we support server-side filtering by email (but not name) in 1.1
-            if api.version() >= (1, 1) and '@' in submitter:
+            if '@' in submitter and api.version() >= (1, 1):
                 params.append(('submitter', submitter))
             else:
                 params.extend(
@@ -220,11 +220,11 @@ def list_cmd(submitters, limit, page, sort, fmt, headers, name, since, before):
             arrow.get(series_.get('date')).humanize(),
             utils.trim(series_.get('name') or ''),
             series_.get('version'),
-            '%s (%s)'
-            % (
+            (
                 series_.get('submitter').get('name'),
                 series_.get('submitter').get('email'),
-            ),
+            )
+            % '%s (%s)',
         ]
 
         output.append([])
