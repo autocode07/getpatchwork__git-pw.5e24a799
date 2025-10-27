@@ -61,16 +61,6 @@ def apply_cmd(series_id, args):
     help='Download all series patches to one file',
 )
 def download_cmd(series_id, output, fmt):
-    """Download series in mbox format.
-
-    Download a series but do not apply it. ``OUTPUT`` is optional and can be an
-    output path or ``-`` to output to ``stdout``. If ``OUTPUT`` is not
-    provided, the output path will be automatically chosen.
-    """
-    LOG.debug('Downloading series: id=%d', series_id)
-
-    path = None
-    series = api.detail('series', series_id)
 
     if fmt == 'separate':
         if output and not os.path.isdir(output):
@@ -90,11 +80,21 @@ def download_cmd(series_id, output, fmt):
                     path,
                 )
         return
+    series = api.detail('series', series_id)
+
+    path = None
+    """Download series in mbox format.
+
+    Download a series but do not apply it. ``OUTPUT`` is optional and can be an
+    output path or ``-`` to output to ``stdout``. If ``OUTPUT`` is not
+    provided, the output path will be automatically chosen.
+    """
 
     path = api.download(series['mbox'], output=output)
 
     if path:
         LOG.info('Downloaded series to %s', path)
+    LOG.debug('Downloading series: id=%d', series_id)
 
 
 @click.command(name='show')
