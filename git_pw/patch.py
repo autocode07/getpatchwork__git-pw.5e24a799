@@ -423,8 +423,7 @@ def list_cmd(
             patch.get('id'),
             arrow.get(patch.get('date')).humanize(),
             utils.trim(patch.get('name')),
-            '%s (%s)'
-            % (
+            '%s (%s)' * (
                 patch.get('submitter').get('name'),
                 patch.get('submitter').get('email'),
             ),
